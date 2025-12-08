@@ -66,8 +66,8 @@ app.get("/author/edit", async function (req, res) {
                 DATE_FORMAT(dob,'%Y-%m-%d') dobISO,
                 DATE_FORMAT(dod,'%Y-%m-%d') dodISO
                 FROM q_authors
-                WHERE authorId = ${authorId}`;
-    const [rows] = await pool.query(sql);
+                WHERE authorId = ?`;
+    const [rows] = await pool.query(sql,[authorId]);
     res.render("editAuthor", { "authorInfo": rows });
 });
 
@@ -109,7 +109,118 @@ app.get("/author/delete", async function(req,res){
                 WHERE authorId = ?`;
     const [rows] = await pool.query(sql, [authorId]);
     res.redirect("/authors");
+});
+
+app.get("/quote/delete", async function (req,res){
+    let quoteId = req.query.quoteId;
+    let sql = `DELETE
+                FROM q_quotes
+                WHERE quoteId = ?`;
+    const [rows] = await pool.query(sql, [quoteId]);
+    res.redirect("/quotes");
+    
+});
+
+app.get("/quotes", async function (req,res) {
+    let sql = `SELECT *
+                FROM q_quotes NATURAL JOIN q_authors
+                ORDER by lastName`;
+
+    const [rows] = await pool.query(sql);
+    res.render("quoteList",{"quotes":rows});
+});
+
+app.get("/quote/edit", async function (req,res) {
+    //quote
+    let quoteId = req.query.quoteId;
+    let sql = `SELECT * 
+                FROM q_quotes
+                NATURAL JOIN q_authors
+                WHERE quoteId = ?`;
+    const [rows] = await pool.query(sql,[quoteId]);
+
+    // list of categories
+    let categorySql = `SELECT DISTINCT category
+                        FROM q_quotes
+                        ORDER BY category`;
+    const [categoryRows] = await pool.query(categorySql);
+
+    // list of authors
+    let authorSql = `SELECT authorId, firstName, lastName
+                FROM q_authors
+                ORDER BY lastName`;
+    const [authorRows] = await pool.query(authorSql);
+
+
+    res.render("editQuote",{"quoteInfo":rows, "authors":authorRows,"categories":categoryRows});
+
+});
+
+
+
+app.post("/quote/edit", async function (req,res) {
+    let sql = `UPDATE q_quotes
+                SET quote = ?,
+                authorId = ?,
+                category = ?,
+                likes = ?
+                WHERE quoteId = ?`;
+
+    let params = [
+        req.body.quote,
+        req.body.authorId,
+        req.body.category,
+        req.body.likes,
+        req.body.quoteId       
+    ];
+
+    const [rows] = await pool.query(sql, params);
+    res.redirect("/quotes");
+});
+
+app.get("/quote/new", async function (req,res) {
+    // list of categories
+    let categorySql = `SELECT DISTINCT category
+                        FROM q_quotes
+                        ORDER BY category`;
+    const [categoryRows] = await pool.query(categorySql);
+
+    // list of authors
+    let authorSql = `SELECT authorId, firstName, lastName
+                FROM q_authors
+                ORDER BY lastName`;
+    const [authorRows] = await pool.query(authorSql);
+
+    res.render("newQuote", { authors: authorRows, categories: categoryRows });
+
 })
+
+app.post("/quote/new", async function (req,res) {
+    let quote = req.body.quote;
+    let authorId = req.body.authorId;
+    let category = req.body.category;
+    let likes = req.body.likes;
+
+    // list of categories
+    let categorySql = `SELECT DISTINCT category
+                        FROM q_quotes
+                        ORDER BY category`;
+    const [categoryRows] = await pool.query(categorySql);
+
+    // list of authors
+    let authorSql = `SELECT authorId, firstName, lastName
+                FROM q_authors
+                ORDER BY lastName`;
+    const [authorRows] = await pool.query(authorSql);
+
+    //inserting quote
+    let sql = `INSERT INTO q_quotes
+            (quote, authorId, category, likes)
+            VALUES (?, ?, ?, ?)`;
+    let params = [quote,authorId,category,likes];
+    const [rows] = await pool.query(sql,params);
+    res.render("newQuote", {"authors":authorRows,"categories":categoryRows,"message":"Quote Added!"});
+});
 
 app.get("/dbTest", async (req, res) => {
     try {

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Quote</title>
+</head>
+
+<body>
+    <h1>Add a New Quote</h1>
+    <a href="/">Back to Main</a>
+<br>
+
+    <form method="POST" action="/quote/new">
+
+        Quote Text:
+        <input type="text" name="quote" required>
+        <br>
+
+        Author:
+        <select id="author" name="authorId" required>
+            <% for (let i=0; i < authors.length; i++) { %>
+                <option value="<%= authors[i].authorId %>">
+                    <%= authors[i].firstName %>
+                        <%= authors[i].lastName %>
+                </option>
+                <% } %>
+        </select>
+        <br>
+
+        Category:
+        <select id="category" name="category" required>
+            <% for (let i=0; i < categories.length; i++) { %>
+                <option value="<%= categories[i].category %>">
+                    <%= categories[i].category %>
+                </option>
+                <% } %>
+        </select>
+        <br>
+
+        Likes:
+        <input type="number" name="likes" value="0" min="0">
+        <br>
+
+        <button type="submit">Add Quote</button>
+
+        <% if (typeof message  != "undefined") { %>
+        <h3><%=message%></h3>
+      <% } %>
+
+    </form>
+
+</body>
+
+</html>

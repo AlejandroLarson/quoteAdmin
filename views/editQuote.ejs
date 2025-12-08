@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Quote</title>
+
+</head>
+
+<body>
+    <h1>Updating Quote Data</h1>
+    <a href="/quotes">Back to Quote List</a>
+    <br>
+    <form method="POST" action="/quote/edit">
+        <input type="hidden" name="quoteId" value="<%=quoteInfo[0].quoteId%>">
+        Quote Text:
+        <input type="text" name="quote" value="<%=quoteInfo[0].quote%>">
+        <br>
+        Author:
+        <select id="author" name="authorId" required>
+            <% for (let i=0; i < authors.length; i++) { %>
+                <option value="<%=authors[i].authorId%>" <% if (authors[i].authorId==quoteInfo[0].authorId) { %>
+                    selected
+                    <% } %>
+                        >
+
+                        <%=authors[i].firstName%>
+                            <%=authors[i].lastName%>
+                </option>
+
+                <% } %>
+        </select>
+        <br>
+        Category:
+        <select id="category" name="category" required>
+            <% for (let i=0; i < categories.length; i++) { %>
+                <option value="<%= categories[i].category %>" <% if (categories[i].category==quoteInfo[0].category) { %>
+                    selected
+                    <% } %>
+                        >
+                        <%= categories[i].category %>
+                </option>
+                <% } %>
+        </select>
+        <br>
+        Likes:
+        <input type="number" name="likes" value="<%=quoteInfo[0].likes%>">
+        <br>
+
+        <button type="submit">Update Quote</button>
+    </form>
+    
+    
+
+</body>
+
+</html>

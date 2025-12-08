@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote List</title>
+</head>
+
+<body>
+    <h1>Update/Delete Quotes</h1>
+    <a href="/">Back to Main</a>
+    <br>
+
+    <% for (i=0; i < quotes.length; i++) { %>
+
+        <div class="quote-container">
+            <a href="/quote/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+            <a href="/quote/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+
+
+            <p>
+                <%=quotes[i].quote%>
+            </p>
+            <h4><strong>-<%=quotes[i].firstName%>
+                        <%=quotes[i].lastName%></strong></h4>
+            <h5><strong>Category: <%=quotes[i].category%></strong></h5>
+            <h5><strong>Likes: <%=quotes[i].likes%></strong></h5>
+        </div>
+
+
+        <% } %>
+
+</body>
+
+</html>
