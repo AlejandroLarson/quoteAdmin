@@ -1,16 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <title>CRUD Operations</title>
-</head>
+<%- include('partials/head.ejs') %>
 
 <body>
-
+    <%- include('partials/navbar.ejs') %>
+    <main>
     <h1>Updating Author Data</h1>
-    <a href="/authors">Back to Authors List</a>
-    <br>
 
     <form method="POST" action="/author/edit">
 
@@ -59,6 +55,9 @@
 
 
     </form>
+</main>
+
+    <%- include ('partials/footer.ejs') %>
 </body>
 
 </html>

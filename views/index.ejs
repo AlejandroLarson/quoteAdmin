@@ -1,33 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
- <meta charset="UTF-8">
- <title>CRUD Operations</title>
-</head>
-<body>
+<%- include('partials/head.ejs') %>
+
+    <body>
+
+        <%- include('partials/navbar.ejs') %>
+            <main>
+                <div class="welcome">
+                    <h1>Admin Section</h1>
+                    <p>Please select an option from the left.</p>
+                </div>
 
 
- <h1> Famous Quotes - Admin Section </h1>
+            </main>
+            <%- include ('partials/footer.ejs') %>
+    </body>
 
-
-   <form action="/author/new">
-     <button>Add Authors</button>
-   </form><br>
-
-
-   <form action="/quote/new">
-     <button>Add Quotes</button>
-   </form><br>
-
-
-   <form action="/authors">
-     <button>List Authors</button>
-   </form><br>
- 
-   <form action="/quotes">
-     <button>List Quotes</button>
-   </form>
-
-
- </body>
 </html>

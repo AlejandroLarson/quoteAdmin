@@ -1,29 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Author List</title>
-</head>
+<%- include('partials/head.ejs') %>
 <body>
-
+  <%- include('partials/navbar.ejs') %>
+<main>
 
  <h1> Update/Delete Authors </h1>
-<a href="/">Back to Main</a>
-<br>
  <% for (i=0; i < authors.length; i++) { %>
 
-
-   <a href="/author/edit?authorId=<%=authors[i].authorId%>">UPDATE</a>
-
-
-   <a href="/author/delete?authorId=<%=authors[i].authorId%>">DELETE</a>
+  <div class = author-container>
+   <a class = "a-update" href="/author/edit?authorId=<%=authors[i].authorId%>">UPDATE</a>
 
 
-   <%=authors[i].firstName%>
-   <%=authors[i].lastName%> <br>
+   <a class = "a-delete" href="/author/delete?authorId=<%=authors[i].authorId%>">DELETE</a>
+
+
+   <span><%=authors[i].firstName%>
+   <%=authors[i].lastName%></span> <br>
+   </div>
 
 
  <% } %>
-
+</main>
+ <%- include ('partials/footer.ejs') %>
+ </body>
 </html>
